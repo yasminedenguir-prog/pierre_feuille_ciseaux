@@ -1,0 +1,140 @@
+:root {
+  --carte: #ffffff;
+  --texte: #27214d;
+  --doux: #f0edff;
+  --joueur: #0f9f8f;
+  --ordi: #e5487a;
+  --or: #ffd166;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  padding: 24px 12px;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--texte);
+  background: linear-gradient(135deg, #4b3fbf, #9b4dca, #f27a7d);
+}
+
+.jeu {
+  max-width: 640px;
+  margin: auto;
+  padding: 28px;
+  text-align: center;
+  background: var(--carte);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(30, 15, 70, .35);
+}
+
+h1 { font-size: clamp(1.4rem, 5vw, 2.1rem); }
+h2 { font-size: 1.15rem; margin-bottom: 10px; }
+.instruction { margin-top: 10px; }
+.regle { font-size: .9rem; opacity: .75; }
+
+.scores, .choix {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+.scores { grid-template-columns: 1fr 1fr; }
+.choix { grid-template-columns: repeat(3, 1fr); }
+
+.score { padding: 12px; border-radius: 18px; color: #fff; }
+.score strong { display: block; font-size: 2.6rem; }
+.joueur { background: var(--joueur); }
+.ordi { background: var(--ordi); }
+
+button {
+  font: inherit;
+  font-weight: bold;
+  color: var(--texte);
+  border: none;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s, opacity .2s;
+}
+button:hover:not(:disabled) {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(75, 63, 191, .3);
+}
+button:active:not(:disabled) { transform: scale(.95); }
+button:focus-visible { outline: 3px solid #4b3fbf; outline-offset: 3px; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+
+.btn-choix { padding: 16px 4px; border-radius: 20px; background: var(--doux); }
+.btn-choix span { display: block; font-size: 2.8rem; }
+
+.arene {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+.main-jouee {
+  padding: 14px 4px;
+  border: 3px solid var(--doux);
+  border-radius: 20px;
+}
+.main-jouee span { display: block; font-size: 3.5rem; }
+.main-jouee.gagnant {
+  border-color: var(--or);
+  background: #fff5d6;
+  box-shadow: 0 0 22px var(--or);
+}
+
+#resultat { margin-top: 18px; font-size: 1.2rem; font-weight: bold; }
+#victoire:not(:empty) {
+  margin-top: 14px;
+  padding: 16px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  border-radius: 18px;
+  background: linear-gradient(90deg, var(--or), #ffb088);
+  animation: apparition .6s ease;
+}
+
+#reset {
+  margin-top: 18px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(90deg, #4b3fbf, #9b4dca);
+}
+
+.historique { margin-top: 26px; }
+#liste { list-style: none; max-height: 240px; overflow-y: auto; }
+#liste li {
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  text-align: left;
+  background: var(--doux);
+  border-left: 6px solid #8a84a8;
+  border-radius: 12px;
+}
+#liste li.victoire-joueur { border-left-color: var(--joueur); }
+#liste li.victoire-ordi { border-left-color: var(--ordi); }
+
+.anime { animation: apparition .45s ease; }
+
+@keyframes apparition {
+  from { opacity: 0; transform: scale(.5); }
+  70% { transform: scale(1.08); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 480px) {
+  .jeu { padding: 18px 12px; }
+  .btn-choix span { font-size: 2.2rem; }
+  .main-jouee span { font-size: 2.6rem; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --carte: #1e1a38; --texte: #f1eeff; --doux: #2e2854; }
+  .main-jouee.gagnant { background: #4a3f22; }
+  #victoire { color: #27214d; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
